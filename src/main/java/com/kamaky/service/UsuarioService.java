@@ -33,4 +33,9 @@ public class UsuarioService {
     public void delete(Integer idUsuario) {
         usuarioRepository.deleteById(idUsuario);
     }
+
+    @Transactional(readOnly = true)
+    public Optional<Usuario> getUsuarioPorCorreo(String correo) {
+        return usuarioRepository.findByCorreo(correo);
+    }
 }
