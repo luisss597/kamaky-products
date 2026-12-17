@@ -41,6 +41,13 @@ create table usuario (
     unique (correo)
 );
 
+-- Usuarios de prueba (contraseñas encriptadas con BCrypt)
+-- admin@kamaky.com   / Admin2026.    (rol ADMIN)
+-- cliente@kamaky.com / Cliente2026.  (rol CLIENTE)
+insert into usuario (nombre, correo, contrasena, rol) values
+('Administrador Kamaky', 'admin@kamaky.com', '$2a$10$jqlTeKenGePnyALBMKia3O4Hfj8sHJuhT7GznDyn8LDuC7n.tfwLe', 'ADMIN'),
+('Cliente de Prueba', 'cliente@kamaky.com', '$2a$10$1.3XU1AFCDe9PSVxNIEliu2HUcB0iSRPDSPEg4ifU7hxrsf.bQ0zK', 'CLIENTE');
+
 create table informacion_negocio (
     id_informacion int not null auto_increment,
     nombre varchar(100) not null,
@@ -118,9 +125,10 @@ create table pedido (
     fecha timestamp default current_timestamp,
     estado varchar(20) not null default 'Pendiente',
     total decimal(10,2) not null,
-    id_cliente int not null,
+    id_usuario int not null,
     primary key (id_pedido),
-    foreign key (id_cliente) references cliente(id_cliente)
+    foreign key (id_usuario) references usuario(id_usuario),
+    check (estado in ('Pendiente', 'EnPreparacion', 'Listo', 'Entregado', 'Cancelado'))
 );
 
 create table detalle_pedido (
@@ -134,6 +142,16 @@ create table detalle_pedido (
     foreign key (id_pedido) references pedido(id_pedido),
     foreign key (id_producto) references producto(id_producto)
 );
+
+-- Pedidos de prueba del cliente de prueba (id_usuario = 2)
+insert into pedido (fecha, estado, total, id_usuario) values
+(date_sub(now(), interval 3 day), 'Entregado', 16300.00, 2),
+(now(), 'Pendiente', 15500.00, 2);
+
+insert into detalle_pedido (id_pedido, id_producto, cantidad, precio_unitario, subtotal) values
+(1, 1, 1, 13500.00, 13500.00),
+(1, 3, 1, 2800.00, 2800.00),
+(2, 2, 1, 15500.00, 15500.00);
 
 -- ================== LUIS: promocion, solicitud_personalizada ==================
 create table promocion (

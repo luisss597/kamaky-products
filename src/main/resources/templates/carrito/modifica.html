@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- HU-005: modificar la cantidad de un producto del carrito -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{plantilla/fragmentos :: head}"></head>
+    <body class="bg-light">
+        <header th:replace="~{plantilla/fragmentos :: encabezado}"></header>
+        <section th:replace="~{plantilla/fragmentos :: mensajes}"></section>
+        <section th:replace="~{carrito/fragmentos :: modificaItem}"></section>
+        <footer th:replace="~{plantilla/fragmentos :: pie}"></footer>
+    </body>
+</html>

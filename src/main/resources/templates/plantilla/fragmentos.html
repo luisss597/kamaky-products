@@ -31,7 +31,7 @@
                     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/carrito}" th:title="#{menu.carrito}">
+                        <a class="nav-link" th:href="@{/carrito/listado}" th:title="#{menu.carrito}">
                             <i class="fa-solid fa-cart-shopping fs-5"></i>
                         </a>
                     </li>
@@ -45,6 +45,12 @@
                     <li class="nav-item" sec:authorize="isAnonymous()">
                         <a class="nav-link" th:href="@{/login}">
                             <i class="fa-solid fa-user"></i> Iniciar sesión
+                        </a>
+                    </li>
+
+                    <li class="nav-item" sec:authorize="isAuthenticated()">
+                        <a class="nav-link" th:href="@{/pedido/misPedidos}">
+                            <i class="fa-solid fa-truck-fast"></i> [[#{menu.misPedidos}]]
                         </a>
                     </li>
 

@@ -1,31 +1,33 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.kamaky.domain;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
-/**
- *
- * @author arbad
- */
+
+//Producto que el cliente tiene en el carrito (se guarda en la sesión, no en la base de datos)
 @Getter
 @Setter
-public class ItemCarrito {
+@NoArgsConstructor
+public class ItemCarrito implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private Producto producto;
     private Integer cantidad;
 
+    //Precio del producto en el momento en que se agregó al carrito
+    private BigDecimal precioHistorico;
+
     public ItemCarrito(Producto producto, Integer cantidad) {
         this.producto = producto;
         this.cantidad = cantidad;
+        this.precioHistorico = producto.getPrecio();
     }
 
+    //Precio por la cantidad del producto
     public BigDecimal getSubtotal() {
-        return producto.getPrecio().multiply(
-                BigDecimal.valueOf(cantidad));
+        return precioHistorico.multiply(BigDecimal.valueOf(cantidad));
     }
 }
-

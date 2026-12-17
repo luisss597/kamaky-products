@@ -35,7 +35,9 @@ public class SecurityConfig {
                         "/producto/**",
                         "/categoria/**",
                         "/promocion/**",
-                        "/pedido/listado",
+                        "/pedido/listado/**",
+                        "/pedido/admin/**",
+                        "/pedido/estado",
                         "/solicitud/listado",
                         "/informacionNegocio/**"
                 ).hasRole("ADMIN")

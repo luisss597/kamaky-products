@@ -46,6 +46,6 @@ Para crear un administrador de prueba local:
 
    UPDATE usuario
    SET rol = 'ADMIN'
-   WHERE correo = 'admin@ejemplo.com';
+   WHERE correo = 'admin1@gmail.com';
 
 3. Cerrar sesión y volver a iniciarla.

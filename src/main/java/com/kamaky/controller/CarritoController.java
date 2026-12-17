@@ -1,137 +1,96 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.kamaky.controller;
 
 import com.kamaky.domain.ItemCarrito;
-import com.kamaky.domain.Producto;
-import com.kamaky.service.ProductoService;
+import com.kamaky.service.CarritoService;
 import jakarta.servlet.http.HttpSession;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-/**
- *
- * @author arbad
- */
+//Carrito de compras (HU-004, HU-005, HU-006 y HU-007)
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/carrito")
 public class CarritoController {
 
-    private final ProductoService productoService;
+    private final CarritoService carritoService;
+    private final MessageSource messageSource;
 
-    @GetMapping("")
-    public String listado(Model model, HttpSession session) {
-
-        List<ItemCarrito> carrito =
-                (List<ItemCarrito>) session.getAttribute("carrito");
-
-        if (carrito == null) {
-            carrito = new ArrayList<>();
-            session.setAttribute("carrito", carrito);
-        }
-
-        java.math.BigDecimal total = java.math.BigDecimal.ZERO;
-
-        for (ItemCarrito item : carrito) {
-            total = total.add(item.getSubtotal());
-        }
-
-        model.addAttribute("carrito", carrito);
-        model.addAttribute("total", total);
-
+    // --- 1. MOSTRAR EL CARRITO (HU-007) ---
+    @GetMapping("/carrito/listado")
+    public String listado(HttpSession session, Model model) {
+        List<ItemCarrito> carrito = carritoService.obtenerCarrito(session);
+        model.addAttribute("carritoItems", carrito);
+        model.addAttribute("totalCarrito", carritoService.calcularTotal(carrito));
+        model.addAttribute("unidades", carritoService.contarUnidades(carrito));
         return "carrito/listado";
     }
 
-
-    @PostMapping("/agregar")
-    public String agregar(@RequestParam Integer idProducto,
-            HttpSession session) {
-
-        List<ItemCarrito> carrito =
-                (List<ItemCarrito>) session.getAttribute("carrito");
-
-        if (carrito == null) {
-            carrito = new ArrayList<>();
+    // --- 2. AGREGAR PRODUCTO AL CARRITO (HU-004) ---
+    @PostMapping("/carrito/agregar")
+    public String agregar(@RequestParam("idProducto") Integer idProducto,
+            HttpSession session, RedirectAttributes redirectAttributes) {
+        try {
+            List<ItemCarrito> carrito = carritoService.obtenerCarrito(session);
+            carritoService.agregarProducto(carrito, idProducto);
+            carritoService.guardarCarrito(session, carrito);
+            redirectAttributes.addFlashAttribute("exito", texto("carrito.agregado"));
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", texto(e.getMessage()));
         }
-
-        Producto producto = productoService
-                .getProducto(idProducto).orElse(null);
-
-        if (producto != null && producto.isDisponible()) {
-            boolean encontrado = false;
-
-            for (ItemCarrito item : carrito) {
-                if (item.getProducto().getIdProducto()
-                        .equals(idProducto)) {
-                    item.setCantidad(item.getCantidad() + 1);
-                    encontrado = true;
-                    break;
-                }
-            }
-
-            if (!encontrado) {
-                carrito.add(new ItemCarrito(producto, 1));
-            }
-        }
-
-        session.setAttribute("carrito", carrito);
-        return "redirect:/carrito";
+        return "redirect:/producto/catalogo";
     }
 
-    @PostMapping("/eliminar")
-    public String eliminar(@RequestParam Integer idProducto,
-            HttpSession session) {
-
-        List<ItemCarrito> carrito =
-                (List<ItemCarrito>) session.getAttribute("carrito");
-
-        if (carrito != null) {
-            carrito.removeIf(item ->
-                    item.getProducto().getIdProducto()
-                            .equals(idProducto));
-            session.setAttribute("carrito", carrito);
-        }
-
-        return "redirect:/carrito";
-    }
-    
-    
-    @PostMapping("/actualizar")
-    public String actualizar(@RequestParam Integer idProducto,
-            @RequestParam Integer cantidad,
-            HttpSession session) {
-
-        List<ItemCarrito> carrito =
-                (List<ItemCarrito>) session.getAttribute("carrito");
-
-        if (carrito != null) {
-            for (ItemCarrito item : carrito) {
-                if (item.getProducto().getIdProducto()
-                        .equals(idProducto)) {
-
-                    if (cantidad > 0) {
-                        item.setCantidad(cantidad);
-                    } else {
-                        carrito.remove(item);
-                    }
-                    break;
-                }
-            }
-            session.setAttribute("carrito", carrito);
-        }
-
-        return "redirect:/carrito";
+    // --- 3. ELIMINAR PRODUCTO DEL CARRITO (HU-006) ---
+    @PostMapping("/carrito/eliminar/{idProducto}")
+    public String eliminar(@PathVariable("idProducto") Integer idProducto,
+            HttpSession session, RedirectAttributes redirectAttributes) {
+        List<ItemCarrito> carrito = carritoService.obtenerCarrito(session);
+        carritoService.eliminarItem(carrito, idProducto);
+        carritoService.guardarCarrito(session, carrito);
+        redirectAttributes.addFlashAttribute("exito", texto("carrito.eliminado"));
+        return "redirect:/carrito/listado";
     }
 
+    // --- 4. PANTALLA PARA MODIFICAR LA CANTIDAD (HU-005) ---
+    @GetMapping("/carrito/modificar/{idProducto}")
+    public String modificar(@PathVariable("idProducto") Integer idProducto,
+            HttpSession session, Model model) {
+        List<ItemCarrito> carrito = carritoService.obtenerCarrito(session);
+        ItemCarrito item = carritoService.buscarItem(carrito, idProducto);
+        if (item == null) {
+            return "redirect:/carrito/listado";
+        }
+        model.addAttribute("item", item);
+        model.addAttribute("cantidadMaxima", CarritoService.CANTIDAD_MAXIMA);
+        return "carrito/modifica";
+    }
+
+    // --- 5. ACTUALIZAR LA CANTIDAD (HU-005) ---
+    @PostMapping("/carrito/actualizar")
+    public String actualizar(@RequestParam("idProducto") Integer idProducto,
+            @RequestParam("cantidad") int cantidad,
+            HttpSession session, RedirectAttributes redirectAttributes) {
+        try {
+            List<ItemCarrito> carrito = carritoService.obtenerCarrito(session);
+            carritoService.actualizarCantidad(carrito, idProducto, cantidad);
+            carritoService.guardarCarrito(session, carrito);
+            redirectAttributes.addFlashAttribute("exito", texto("carrito.actualizado"));
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", texto(e.getMessage()));
+        }
+        return "redirect:/carrito/listado";
+    }
+
+    //Busca el texto en messages.properties según el idioma actual
+    private String texto(String clave) {
+        return messageSource.getMessage(clave, null, Locale.getDefault());
+    }
 }
-
