@@ -29,3 +29,23 @@ Cada integrante trabaja en su propia rama `feature/...` y abre un Pull Request h
 | Minor | HU-001, HU-003, HU-013, HU-015 |
 | Roberto | HU-004, HU-005, HU-006, HU-007, HU-008, HU-017 |
 | Katherine | HU-011, HU-012, HU-020 |
+
+## Usuarios y seguridad
+
+El sistema cuenta con autenticación mediante Spring Security,
+contraseñas protegidas con BCrypt y dos roles: ADMIN y CLIENTE.
+
+Los usuarios nuevos se registran desde la opción Crear cuenta
+y reciben automáticamente el rol CLIENTE.
+
+Para crear un administrador de prueba local:
+
+1. Registrar una cuenta desde la aplicación.
+2. Ejecutar en MySQL la siguiente consulta, utilizando el correo
+   de la cuenta registrada:
+
+   UPDATE usuario
+   SET rol = 'ADMIN'
+   WHERE correo = 'admin@ejemplo.com';
+
+3. Cerrar sesión y volver a iniciarla.
