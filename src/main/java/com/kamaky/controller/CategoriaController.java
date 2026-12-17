@@ -1,3 +1,4 @@
+
 package com.kamaky.controller;
 
 import com.kamaky.domain.Categoria;
@@ -13,8 +14,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequiredArgsConstructor
@@ -23,13 +24,17 @@ public class CategoriaController {
 
     private final CategoriaService categoriaService;
 
+    // Mostrar listado de categorías
     @GetMapping("/listado")
     public String listado(Model model) {
+
         model.addAttribute("categorias", categoriaService.getCategorias(false));
         model.addAttribute("categoria", new Categoria());
+
         return "categoria/listado";
     }
 
+    // Cargar una categoría para editarla
     @GetMapping("/editar/{idCategoria}")
     public String editar(
             @PathVariable Integer idCategoria,
@@ -42,38 +47,49 @@ public class CategoriaController {
         if (categoria == null) {
             redirectAttributes.addFlashAttribute(
                     "error", "La categoría no existe.");
+
             return "redirect:/categoria/listado";
         }
 
         model.addAttribute("categoria", categoria);
         model.addAttribute("categorias", categoriaService.getCategorias(false));
+
         return "categoria/listado";
     }
 
+    // Guardar o actualizar una categoría
     @PostMapping("/guardar")
     public String guardar(
             @Valid @ModelAttribute("categoria") Categoria categoria,
             BindingResult resultado,
+            Model model,
             RedirectAttributes redirectAttributes) {
 
+        // Validar los datos del formulario
         if (resultado.hasErrors()) {
-            redirectAttributes.addFlashAttribute(
-                    "error", "Revise los datos de la categoría.");
-            return "redirect:/categoria/listado";
+            model.addAttribute("categorias", categoriaService.getCategorias(false));
+
+            return "categoria/listado";
         }
 
         try {
             categoriaService.save(categoria);
+
             redirectAttributes.addFlashAttribute(
                     "exito", "La categoría se guardó correctamente.");
+
         } catch (DataIntegrityViolationException e) {
-            redirectAttributes.addFlashAttribute(
-                    "error", "Ya existe una categoría con ese nombre.");
+
+            model.addAttribute("categorias", categoriaService.getCategorias(false));
+            model.addAttribute("error", "Ya existe una categoría con ese nombre.");
+
+            return "categoria/listado";
         }
 
         return "redirect:/categoria/listado";
     }
 
+    // Eliminar una categoría
     @PostMapping("/eliminar")
     public String eliminar(
             @RequestParam Integer idCategoria,
@@ -81,9 +97,12 @@ public class CategoriaController {
 
         try {
             categoriaService.delete(idCategoria);
+
             redirectAttributes.addFlashAttribute(
                     "exito", "La categoría se eliminó correctamente.");
+
         } catch (IllegalArgumentException | IllegalStateException e) {
+
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
 

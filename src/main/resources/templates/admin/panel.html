@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{plantilla/fragmentos :: head}"></head>
+<body class="bg-light">
+<header th:replace="~{plantilla/fragmentos :: encabezado}"></header>
+<main class="container py-5">
+    <div class="mb-4">
+        <h1 class="fw-bold text-danger-emphasis">[[#{admin.titulo}]]</h1>
+        <p class="text-secondary">[[#{admin.subtitulo}]]</p>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="text-secondary">[[#{admin.productos.total}]]</div>
+            <div class="display-6 fw-bold" th:text="${totalProductos}"></div>
+        </div></div></div>
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="text-secondary">[[#{admin.productos.disponibles}]]</div>
+            <div class="display-6 fw-bold" th:text="${productosDisponibles}"></div>
+        </div></div></div>
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="text-secondary">[[#{admin.categorias.total}]]</div>
+            <div class="display-6 fw-bold" th:text="${totalCategorias}"></div>
+        </div></div></div>
+        <div class="col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+            <div class="text-secondary">[[#{admin.pedidos.total}]]</div>
+            <div class="display-6 fw-bold" th:text="${totalPedidos}"></div>
+        </div></div></div>
+    </div>
+    <h2 class="h4 fw-bold mb-3">[[#{admin.accesos}]]</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-danger" th:href="@{/producto/listado}"><i class="fa-solid fa-cookie-bite me-2"></i>[[#{admin.gestionar.productos}]]</a>
+        <a class="btn btn-outline-danger" th:href="@{/categoria/listado}"><i class="fa-solid fa-layer-group me-2"></i>[[#{admin.gestionar.categorias}]]</a>
+        <a class="btn btn-outline-danger" th:href="@{/pedido/listado}"><i class="fa-solid fa-boxes-stacked me-2"></i>[[#{admin.gestionar.pedidos}]]</a>
+        <a class="btn btn-outline-danger" th:href="@{/promocion/listado}"><i class="fa-solid fa-tags me-2"></i>[[#{admin.promociones}]]</a>
+        <a class="btn btn-outline-danger" th:href="@{/solicitud/listado}"><i class="fa-solid fa-envelope me-2"></i>[[#{admin.solicitudes}]]</a>
+        <a class="btn btn-outline-danger" th:href="@{/informacionNegocio/listado}"><i class="fa-solid fa-store me-2"></i>[[#{admin.negocio}]]</a>
+    </div>
+</main>
+<footer th:replace="~{plantilla/fragmentos :: pie}"></footer>
+</body>
+</html>

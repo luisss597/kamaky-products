@@ -16,6 +16,7 @@ Permite a los clientes de Kamaky Products consultar el catálogo, ver precios y 
 - Java 21 y Spring Boot 4.1.1 (Spring Web MVC, Thymeleaf, Spring Data JPA/Hibernate, Validation)
 - MySQL 8
 - Bootstrap 5.3 y Font Awesome (WebJars)
+- Spring Security para cuentas de clientes y acceso administrativo
 - Firebase Storage para las imágenes
 - Lombok
 
@@ -23,8 +24,13 @@ Permite a los clientes de Kamaky Products consultar el catálogo, ver precios y 
 1. **JDK 21** y **NetBeans** (o cualquier IDE con Maven).
 2. **MySQL 8** con MySQL Workbench.
 3. Ejecutar completo el script `sql/kamaky.sql` con el usuario `root`. Crea la base `kamaky`, el usuario `usuario_kamaky` y las tablas con datos de prueba.
-4. Colocar la llave de Firebase del grupo en `src/main/resources/firebase/llave-firebase.json` y completar `firebase.bucket.name` en `application.properties`. **La llave no se sube a GitHub** (está en el `.gitignore`); se comparte de forma privada entre los integrantes.
+4. Colocar la credencial de Firebase en `src/main/resources/firebase/` con el nombre indicado por `firebase.json.file` en `application.properties`. **La credencial no se sube a GitHub**.
 5. Ejecutar el proyecto (Run en NetBeans) y abrir **http://localhost**.
+6. Para habilitar el panel administrativo, registrar una cuenta en `/registro/nuevo` y asignarle el rol `ADMIN` en MySQL con `UPDATE usuario SET rol='ADMIN' WHERE correo='correo-de-la-cuenta';`. Las cuentas registradas normalmente quedan como `CLIENTE`.
+
+El esquema de pedidos, usuarios y seguridad se crea al iniciar la aplicación mediante `spring.jpa.hibernate.ddl-auto=update`. No es necesario volver a ejecutar el script que borra y recrea la base si ya tiene datos.
+
+El arranque no elimina ni modifica los productos existentes automáticamente.
 
 ## Estructura
 ```

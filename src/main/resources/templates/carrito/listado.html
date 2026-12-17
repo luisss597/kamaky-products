@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- HU-004 a HU-007: carrito de compras -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{plantilla/fragmentos :: head}"></head>
+    <body class="bg-light">
+        <header th:replace="~{plantilla/fragmentos :: encabezado}"></header>
+        <section th:replace="~{plantilla/fragmentos :: mensajes}"></section>
+        <section th:replace="~{carrito/fragmentos :: listadoCarrito}"></section>
+        <footer th:replace="~{plantilla/fragmentos :: pie}"></footer>
+    </body>
+</html>

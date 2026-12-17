@@ -1,24 +1,21 @@
+
 package com.kamaky.service;
 
 import com.kamaky.domain.Producto;
 import com.kamaky.repository.ProductoRepository;
-import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ProductoService {
 
     private final ProductoRepository productoRepository;
-    private final FirebaseStorageService firebaseStorageService;
 
+    // Obtener productos
     @Transactional(readOnly = true)
     public List<Producto> getProductos(boolean soloDisponibles) {
         if (soloDisponibles) {
@@ -27,39 +24,77 @@ public class ProductoService {
         return productoRepository.findAll();
     }
 
+    // Obtener productos por categoría
     @Transactional(readOnly = true)
     public List<Producto> getProductosPorCategoria(Integer idCategoria) {
         if (idCategoria == null) {
             return productoRepository.findByDisponibleTrueOrderByNombreAsc();
         }
+
         return productoRepository
                 .findByCategoriaIdCategoriaAndDisponibleTrueOrderByNombreAsc(idCategoria);
     }
 
+    // Buscar productos por nombre y categoría
+    @Transactional(readOnly = true)
+    public List<Producto> buscarProductos(String nombre, Integer idCategoria) {
+
+        if (nombre == null || nombre.isBlank()) {
+            return getProductosPorCategoria(idCategoria);
+        }
+
+        if (idCategoria == null) {
+            return productoRepository
+                    .findByNombreContainingIgnoreCaseAndDisponibleTrueOrderByNombreAsc(
+                            nombre.trim());
+        }
+
+        return productoRepository
+                .findByNombreContainingIgnoreCaseAndCategoriaIdCategoriaAndDisponibleTrueOrderByNombreAsc(
+                        nombre.trim(), idCategoria);
+    }
+
+    // Obtener productos destacados
     @Transactional(readOnly = true)
     public List<Producto> getProductosDestacados() {
         return productoRepository.findTop3ByDisponibleTrueOrderByIdProductoDesc();
     }
 
+    // Obtener un producto por ID
     @Transactional(readOnly = true)
     public Optional<Producto> getProducto(Integer idProducto) {
         return productoRepository.findById(idProducto);
     }
 
+    // Guardar o actualizar un producto
     @Transactional
-    public void save(Producto producto, MultipartFile imagenFile) {
-        producto = productoRepository.save(producto);
+    public void save(Producto producto) {
 
-        if (imagenFile != null && !imagenFile.isEmpty()) {
-            try {
-                String imagen = firebaseStorageService.subirImagen(
-                        imagenFile, "producto", producto.getIdProducto());
-                producto.setImagen(imagen);
-                productoRepository.save(producto);
-            } catch (IOException e) {
-                log.warn("No se pudo subir la imagen del producto {}",
-                        producto.getIdProducto(), e);
+        if (producto.getImagen() != null) {
+            producto.setImagen(producto.getImagen().trim());
+
+            if (producto.getImagen().isEmpty()) {
+                producto.setImagen(null);
             }
         }
+
+        productoRepository.save(producto);
+    }
+
+    // Eliminar un producto por ID
+    @Transactional
+    public void delete(Integer idProducto) {
+
+        Producto producto = productoRepository.findById(idProducto)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "El producto no existe: " + idProducto));
+
+        productoRepository.delete(producto);
+    }
+
+    // Eliminar producto por nombre
+    @Transactional
+    public void deleteByNombre(String nombre) {
+        productoRepository.deleteByNombreIgnoreCase(nombre);
     }
 }

@@ -1,3 +1,4 @@
+
 package com.kamaky.domain;
 
 import jakarta.persistence.Column;
@@ -31,7 +32,7 @@ public class Producto implements Serializable {
     @Column(name = "id_producto")
     private Integer idProducto;
 
-    @NotBlank
+    @NotBlank(message = "El nombre del producto es obligatorio.")
     @Size(max = 100)
     @Column(nullable = false, length = 100)
     private String nombre;
@@ -40,8 +41,8 @@ public class Producto implements Serializable {
     @Column(length = 500)
     private String descripcion;
 
-    @NotNull
-    @DecimalMin("0.01")
+    @NotNull(message = "El precio es obligatorio.")
+    @DecimalMin(value = "0.01", message = "El precio debe ser mayor que cero.")
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal precio;
 
@@ -52,7 +53,7 @@ public class Producto implements Serializable {
     @Column(nullable = false)
     private boolean disponible = true;
 
-    @NotNull
+    @NotNull(message = "Debe seleccionar una categoría.")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_categoria", nullable = false)
     private Categoria categoria;

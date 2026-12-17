@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- HU-017: pedidos registrados (solo ADMIN) con pestañas para filtrar por estado -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{plantilla/fragmentos :: head}"></head>
+    <body class="bg-light">
+        <header th:replace="~{plantilla/fragmentos :: encabezado}"></header>
+        <section th:replace="~{plantilla/fragmentos :: mensajes}"></section>
+
+        <main class="container py-5">
+            <h2 class="fw-bold text-danger-emphasis mb-0"><i class="fa-solid fa-boxes-stacked"></i> [[#{pedido.titulo}]]</h2>
+            <small class="text-muted d-block mb-3">[[#{pedido.total.registros}]]: [[${totalPedidos}]]</small>
+
+            <section th:replace="~{pedido/fragmentos :: tabsEstados}"></section>
+            <section th:replace="~{pedido/fragmentos :: tablaPedidos(true)}"></section>
+
+            <a th:href="@{/admin}" class="btn btn-secondary mt-3">
+                <i class="fa-solid fa-reply"></i> [[#{accion.regresar}]]
+            </a>
+        </main>
+
+        <footer th:replace="~{plantilla/fragmentos :: pie}"></footer>
+    </body>
+</html>

@@ -1,7 +1,11 @@
-<!-- Formulario para agregar productos -->
+
+<!-- Formulario para agregar o editar productos -->
 <section th:fragment="formulario" class="container py-5">
     <div class="mb-4">
-        <h1 class="fw-bold text-danger-emphasis">[[#{producto.agregar}]]</h1>
+        <h1 class="fw-bold text-danger-emphasis"
+            th:text="${producto.idProducto == null ? 'Agregar producto' : 'Editar producto'}">
+            Agregar producto
+        </h1>
     </div>
 
     <div class="card border-0 shadow-sm">
@@ -11,6 +15,8 @@
                   method="post"
                   enctype="multipart/form-data"
                   class="row g-3">
+
+                <input type="hidden" th:field="*{idProducto}"/>
 
                 <div class="col-md-6">
                     <label for="nombreProducto" class="form-label">
@@ -40,6 +46,10 @@
                     </label>
                     <textarea id="descripcionProducto" class="form-control"
                               th:field="*{descripcion}" rows="3" maxlength="500"></textarea>
+
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('descripcion')}"
+                         th:errors="*{descripcion}"></div>
                 </div>
 
                 <div class="col-md-6">
@@ -53,14 +63,23 @@
                                 th:value="${categoria.idCategoria}"
                                 th:text="${categoria.nombre}"></option>
                     </select>
+
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('categoria')}"
+                         th:errors="*{categoria}"></div>
                 </div>
 
                 <div class="col-md-6">
-                    <label for="imagenFile" class="form-label">
+                    <label for="imagen" class="form-label">
                         [[#{producto.imagen}]]
                     </label>
-                    <input id="imagenFile" type="file" name="imagenFile"
-                           class="form-control" accept="image/*"/>
+                    <input id="imagen" type="text"
+                           class="form-control"
+                           th:field="*{imagen}"
+                           placeholder="/imagenes/productos/galletas.jpeg"/>
+                    <div class="form-text">
+                        Escriba la ruta de una imagen ubicada en static/imagenes/productos.
+                    </div>
                 </div>
 
                 <div class="col-12">
@@ -97,11 +116,12 @@
                             <th>[[#{producto.nombre}]]</th>
                             <th>[[#{producto.precio}]]</th>
                             <th>[[#{producto.disponible}]]</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr th:if="${#lists.isEmpty(productos)}">
-                            <td colspan="4" class="text-center text-muted py-4">
+                            <td colspan="5" class="text-center text-muted py-4">
                                 [[#{producto.catalogo.vacia}]]
                             </td>
                         </tr>
@@ -116,8 +136,11 @@
                                     [[#{producto.imagen}]]
                                 </span>
                             </td>
+
                             <td th:text="${item.nombre}"></td>
+
                             <td th:text="${#numbers.formatCurrency(item.precio)}"></td>
+
                             <td>
                                 <span th:if="${item.disponible}"
                                       class="badge text-bg-success">
@@ -128,20 +151,44 @@
                                     [[#{producto.disponible.no}]]
                                 </span>
                             </td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a th:href="@{/producto/editar/{id}(id=${item.idProducto})}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                        Editar
+                                    </a>
+
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalEliminar"
+                                            th:data-id="${item.idProducto}"
+                                            th:data-descripcion="${item.nombre}">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                        Eliminar
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
+    <!-- Modal reutilizable de confirmación -->
+    <div th:replace="~{plantilla/fragmentos :: modalEliminar(@{/producto/eliminar}, 'idProducto')}"></div>
 </section>
+
 <!-- Pestañas de categorías para el catálogo -->
 <section th:fragment="categoriasCatalogo" class="py-3 mb-4">
     <ul class="nav nav-underline justify-content-center flex-wrap">
         <li class="nav-item">
             <a class="nav-link"
                th:classappend="${idCategoriaSeleccionada == null} ? 'active'"
-               th:href="@{/producto/catalogo}">
+               th:href="@{/producto/catalogo(busqueda=${busqueda})}">
                 [[#{producto.todasCategorias}]]
             </a>
         </li>
@@ -149,13 +196,14 @@
         <li th:each="categoria : ${categorias}" class="nav-item">
             <a class="nav-link"
                th:classappend="${idCategoriaSeleccionada != null and idCategoriaSeleccionada.equals(categoria.idCategoria)} ? 'active'"
-               th:href="@{/producto/catalogo(idCategoria=${categoria.idCategoria})}">
+               th:href="@{/producto/catalogo(idCategoria=${categoria.idCategoria}, busqueda=${busqueda})}">
                 [[${categoria.nombre}]]
             </a>
         </li>
     </ul>
 </section>
 
+<!-- Tarjetas de productos del catálogo -->
 <section th:fragment="tarjetasCatalogo" class="container py-4">
     <div th:if="${productos == null or productos.empty}"
          class="text-center text-muted py-4">
@@ -192,6 +240,12 @@
                 <div class="card-footer bg-white text-center">
                     <span class="text-danger-emphasis fw-bold"
                           th:text="${#numbers.formatCurrency(item.precio)}"></span>
+                    <form th:action="@{/carrito/agregar}" method="post" class="mt-2">
+                        <input type="hidden" name="idProducto" th:value="${item.idProducto}"/>
+                        <button type="submit" class="btn btn-danger">
+                            [[#{carrito.agregar}]]
+                        </button>
+                    </form>
                 </div>
             </article>
         </div>

@@ -1,3 +1,4 @@
+
 package com.kamaky.service;
 
 import com.kamaky.domain.InformacionNegocio;
@@ -11,10 +12,10 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * @author karias
  */
-
 @Service
 @RequiredArgsConstructor
 public class InformacionNegocioService {
+
     private final InformacionNegocioRepository informacionNegocioRepository;
 
     @Transactional(readOnly = true)

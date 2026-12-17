@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{plantilla/fragmentos :: head}"></head>
+
+    <body class="bg-light">
+
+        <header th:replace="~{plantilla/fragmentos :: encabezado}"></header>
+
+        <section class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm border-0">
+
+                        <div class="card-header bg-danger text-white text-center">
+                            <h4>Mi perfil</h4>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div class="text-center mb-4">
+                                <i class="fa-solid fa-circle-user fa-5x text-danger"></i>
+                            </div>
+
+                            <div class="mb-3">
+                                <strong>Nombre completo</strong>
+                                <p th:text="${nombre}"></p>
+                            </div>
+
+                            <div class="mb-3">
+                                <strong>Correo electrónico</strong>
+                                <p th:text="${correo}"></p>
+                            </div>
+
+                            <div class="mb-3">
+                                <strong>Rol</strong>
+                                <p th:text="${rol}"></p>
+                            </div>
+
+                            <a th:href="@{/}" class="btn btn-danger w-100">
+                                Volver al inicio
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <footer th:replace="~{plantilla/fragmentos :: pie}"></footer>
+
+    </body>
+</html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
@@ -12,9 +13,45 @@
                     [[#{producto.catalogo}]]
                 </h1>
                 <p class="text-muted">[[#{producto.catalogo.subtitulo}]]</p>
+
+                <!-- Buscador de productos -->
+                <form th:action="@{/producto/catalogo}"
+                      method="get"
+                      class="row g-2 mb-4">
+
+                    <div class="col-md-8">
+                        <input type="text"
+                               class="form-control"
+                               name="busqueda"
+                               th:value="${busqueda}"
+                               placeholder="Buscar productos por nombre..."/>
+                    </div>
+
+                    <!-- Mantener la categoría seleccionada al buscar -->
+                    <input type="hidden"
+                           name="idCategoria"
+                           th:value="${idCategoriaSeleccionada}"/>
+
+                    <div class="col-md-auto">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Buscar
+                        </button>
+                    </div>
+
+                    <div class="col-md-auto">
+                        <a th:href="@{/producto/catalogo(idCategoria=${idCategoriaSeleccionada})}"
+                           class="btn btn-outline-secondary">
+                            Limpiar búsqueda
+                        </a>
+                    </div>
+                </form>
             </div>
 
+            <!-- Categorías del catálogo -->
             <section th:replace="~{producto/fragmentos :: categoriasCatalogo}"></section>
+
+            <!-- Productos disponibles según búsqueda y categoría -->
             <section th:replace="~{producto/fragmentos :: tarjetasCatalogo}"></section>
         </main>
 
