@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- HU-008: comprobante del pedido que se acaba de realizar -->
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
     <head th:replace="~{plantilla/fragmentos :: head}"></head>
@@ -6,8 +7,10 @@
         <header th:replace="~{plantilla/fragmentos :: encabezado}"></header>
         <section th:replace="~{plantilla/fragmentos :: mensajes}"></section>
 
-        <section th:replace="~{producto/fragmentos :: formulario}"></section>
-        <section th:replace="~{producto/fragmentos :: listado}"></section>
+        <main class="container py-5" style="max-width: 900px;">
+            <div class="alert alert-success"><i class="fa-solid fa-circle-check"></i> [[#{pedido.realizado}]]</div>
+            <section th:replace="~{pedido/fragmentos :: detallePedido}"></section>
+        </main>
 
         <footer th:replace="~{plantilla/fragmentos :: pie}"></footer>
     </body>

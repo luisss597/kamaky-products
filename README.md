@@ -1,10 +1,8 @@
 # Kamaky Products
 
-Aplicación web para la gestión de productos y pedidos de repostería artesanal.
-Proyecto del curso **Desarrollo de Aplicaciones Web y Patrones** – Universidad Fidélitas.
+Aplicación web de repostería artesanal para consultar el catálogo, ver promociones, comprar con un carrito, hacer pedidos y solicitar productos personalizados. El administrador gestiona productos, categorías, promociones, pedidos e información del negocio.
 
-## Descripción
-Permite a los clientes de Kamaky Products consultar el catálogo, ver precios y promociones, gestionar un carrito de compras, realizar pedidos y solicitar productos personalizados. El administrador gestiona productos, categorías, promociones, pedidos e información de contacto.
+Proyecto del curso **Desarrollo de Aplicaciones Web y Patrones**, Universidad Fidélitas.
 
 ## Integrantes
 - Katherine Arias Molina
@@ -13,48 +11,29 @@ Permite a los clientes de Kamaky Products consultar el catálogo, ver precios y 
 - Minor Gabriel Segura Solano
 
 ## Tecnologías
-- Java 21 y Spring Boot 4.1.1 (Spring Web MVC, Thymeleaf, Spring Data JPA/Hibernate, Validation)
-- MySQL 8
-- Bootstrap 5.3 y Font Awesome (WebJars)
-- Firebase Storage para las imágenes
-- Lombok
+Java 21, Spring Boot 4.1.1, Thymeleaf, Spring Data JPA, MySQL 8, Bootstrap 5.3, Font Awesome, Firebase Storage y Lombok.
 
-## Requisitos de ejecución
-1. **JDK 21** y **NetBeans** (o cualquier IDE con Maven).
-2. **MySQL 8** con MySQL Workbench.
-3. Ejecutar completo el script `sql/kamaky.sql` con el usuario `root`. Crea la base `kamaky`, el usuario `usuario_kamaky` y las tablas con datos de prueba.
-4. Colocar la llave de Firebase del grupo en `src/main/resources/firebase/llave-firebase.json` y completar `firebase.bucket.name` en `application.properties`. **La llave no se sube a GitHub** (está en el `.gitignore`); se comparte de forma privada entre los integrantes.
-5. Ejecutar el proyecto (Run en NetBeans) y abrir **http://localhost**.
+## Cómo ejecutarlo
+1. Ejecutar completo el script `kamaky.sql` en MySQL Workbench con el usuario `root`. El script crea la base `kamaky`, el usuario `usuario_kamaky`, las tablas y los datos de prueba.
+2. Colocar la llave de Firebase del grupo en `src/main/resources/firebase/`. La llave no se sube a GitHub, se comparte de forma privada.
+3. Abrir el proyecto en NetBeans con JDK 21, hacer Clean and Build y Run.
+4. Entrar a **http://localhost**.
 
-## Estructura
-```
-com.kamaky
-├── KamakyApplication.java
-├── ProjectConfig.java          (idioma es-CR y página de inicio)
-├── StorageConfig.java          (conexión a Firebase Storage)
-├── controller/
-├── domain/                     (entidades JPA)
-├── repository/
-└── service/                    (incluye FirebaseStorageService)
-templates/
-├── plantilla/fragmentos.html   (head, encabezado, pie, mensajes, modalEliminar)
-└── index.html
-sql/kamaky.sql
-```
+## Forma de trabajo
+Cada integrante trabaja en su propia rama `feature/...` y abre un Pull Request hacia `main`. Otro integrante revisa y aprueba el Pull Request antes de unirlo.
 
-## Forma de trabajo en GitHub
-- Nadie trabaja directo en `main`.
-- Cada integrante trabaja en su rama `feature/...` y abre un **Pull Request** hacia `main`.
-- Otro integrante revisa y aprueba el PR antes de unirlo.
-- Los textos de pantalla van en `messages.properties`, cada uno con su prefijo.
+## Avance 2
+| Integrante | Historias de usuario |
+|---|---|
+| Luis | HU-009, HU-010, HU-016, HU-019 |
+| Minor | HU-001, HU-003, HU-013, HU-015 |
+| Roberto | HU-004, HU-005, HU-006, HU-007, HU-008, HU-017 |
+| Katherine | HU-011, HU-012, HU-020 |
 
-| Integrante | Rama | Módulo |
-|---|---|---|
-| Luis | `feature/promociones` | Promoción, Solicitud personalizada, Cliente |
-| Katherine | `feature/contacto-admin` | Usuario, Información del negocio, panel admin |
-| Minor | `feature/productos` | Producto, Categoría, inicio |
-| Roberto | `feature/pedidos` | Carrito, Pedido, Detalle del pedido |
+## Usuarios y seguridad
 
+El sistema cuenta con autenticación mediante Spring Security,
+contraseñas protegidas con BCrypt y dos roles: ADMIN y CLIENTE.
 ## Estado del avance 2
 | Historia | Descripción | Responsable | Estado |
 |---|---|---|---|
@@ -71,4 +50,17 @@ sql/kamaky.sql
 | HU-016 | Gestionar promociones | Luis | Implementada |
 | HU-020 | Gestionar información de contacto | Katherine | Pendiente |
 
-Base del proyecto (estructura, configuración, plantilla, script SQL y entidad Cliente): **completada**.
+Los usuarios nuevos se registran desde la opción Crear cuenta
+y reciben automáticamente el rol CLIENTE.
+
+Para crear un administrador de prueba local:
+
+1. Registrar una cuenta desde la aplicación.
+2. Ejecutar en MySQL la siguiente consulta, utilizando el correo
+   de la cuenta registrada:
+
+   UPDATE usuario
+   SET rol = 'ADMIN'
+   WHERE correo = 'admin1@gmail.com';
+
+3. Cerrar sesión y volver a iniciarla.
