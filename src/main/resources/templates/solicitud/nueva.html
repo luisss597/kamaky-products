@@ -44,12 +44,12 @@
                             <input type="number" id="solicitudCantidad" name="cantidad" class="form-control" min="1" value="1" required/>
                         </div>
                         <div class="col-md-4">
-                            <label for="solicitudFecha" class="form-label">[[#{solicitud.fechaEntrega}]] [[#{formato.fecha}]]</label>
-                            <input type="text" id="solicitudFecha" name="fechaEntrega" class="form-control" maxlength="10" required/>
+                            <label for="solicitudFecha" class="form-label">[[#{solicitud.fechaEntrega}]]</label>
+                            <input type="date" id="solicitudFecha" name="fechaEntrega" class="form-control" required/>
                         </div>
                         <div class="col-md-4">
-                            <label for="solicitudHora" class="form-label">[[#{solicitud.horaEntrega}]] [[#{formato.hora}]]</label>
-                            <input type="text" id="solicitudHora" name="horaEntrega" class="form-control" maxlength="5" required/>
+                            <label for="solicitudHora" class="form-label">[[#{solicitud.horaEntrega}]]</label>
+                            <input type="time" id="solicitudHora" name="horaEntrega" class="form-control" required/>
                         </div>
                         <div class="col-12">
                             <label for="solicitudPreferencias" class="form-label">[[#{solicitud.preferencias}]]</label>

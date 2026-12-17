@@ -49,8 +49,8 @@
                                         th:data-titulo-promocion="${p.titulo}"
                                         th:data-descripcion="${p.descripcion}"
                                         th:data-descuento="${p.porcentajeDescuento}"
-                                        th:data-inicio="${#temporals.format(p.fechaInicio, 'dd/MM/yyyy')}"
-                                        th:data-fin="${#temporals.format(p.fechaFin, 'dd/MM/yyyy')}"
+                                        th:data-inicio="${p.fechaInicio}"
+                                        th:data-fin="${p.fechaFin}"
                                         th:data-activa="${p.activa}">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
@@ -95,12 +95,12 @@
                                 <textarea id="promocionDescripcion" name="descripcion" class="form-control" rows="3" maxlength="255" required></textarea>
                             </div>
                             <div class="col-md-5">
-                                <label for="promocionInicio" class="form-label">[[#{promocion.fechaInicio}]] [[#{formato.fecha}]]</label>
-                                <input type="text" id="promocionInicio" name="fechaInicio" class="form-control" maxlength="10" required/>
+                                <label for="promocionInicio" class="form-label">[[#{promocion.fechaInicio}]]</label>
+                                <input type="date" id="promocionInicio" name="fechaInicio" class="form-control" required/>
                             </div>
                             <div class="col-md-5">
-                                <label for="promocionFin" class="form-label">[[#{promocion.fechaFin}]] [[#{formato.fecha}]]</label>
-                                <input type="text" id="promocionFin" name="fechaFin" class="form-control" maxlength="10" required/>
+                                <label for="promocionFin" class="form-label">[[#{promocion.fechaFin}]]</label>
+                                <input type="date" id="promocionFin" name="fechaFin" class="form-control" required/>
                             </div>
                             <div class="col-md-2">
                                 <label for="promocionActiva" class="form-label">[[#{promocion.activa}]]</label><br/>

@@ -34,6 +34,21 @@ Cada integrante trabaja en su propia rama `feature/...` y abre un Pull Request h
 
 El sistema cuenta con autenticación mediante Spring Security,
 contraseñas protegidas con BCrypt y dos roles: ADMIN y CLIENTE.
+## Estado del avance 2
+| Historia | Descripción | Responsable | Estado |
+|---|---|---|---|
+| HU-001 | Visualizar catálogo de productos | Minor | Pendiente |
+| HU-004 | Agregar productos al carrito | Roberto | Pendiente |
+| HU-007 | Consultar resumen del carrito | Roberto | Pendiente |
+| HU-008 | Realizar un pedido | Roberto | Pendiente |
+| HU-009 | Solicitar producto personalizado | Luis | Implementada |
+| HU-010 | Consultar promociones | Luis | Implementada |
+| HU-011 | Consultar información de contacto | Katherine | Pendiente |
+| HU-012 | Consultar información del negocio | Katherine | Pendiente |
+| HU-013 | Agregar productos al catálogo | Minor | Pendiente |
+| HU-015 | Gestionar categorías | Minor | Pendiente |
+| HU-016 | Gestionar promociones | Luis | Implementada |
+| HU-020 | Gestionar información de contacto | Katherine | Pendiente |
 
 Los usuarios nuevos se registran desde la opción Crear cuenta
 y reciben automáticamente el rol CLIENTE.

@@ -39,13 +39,13 @@ public class Promocion implements Serializable {
     @Min(1)
     private Integer porcentajeDescuento;
 
-    //El usuario escribe la fecha con formato dd/MM/yyyy
+    //El input type="date" envía la fecha con formato yyyy-MM-dd
     @NotNull
-    @DateTimeFormat(pattern = "dd/MM/yyyy")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaInicio;
 
     @NotNull
-    @DateTimeFormat(pattern = "dd/MM/yyyy")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaFin;
 
     @Column(nullable = false)

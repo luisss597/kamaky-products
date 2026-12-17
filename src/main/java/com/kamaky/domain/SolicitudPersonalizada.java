@@ -43,7 +43,7 @@ public class SolicitudPersonalizada implements Serializable {
     private Integer cantidad;
 
     @NotNull
-    @DateTimeFormat(pattern = "dd/MM/yyyy")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaEntrega;
 
     @NotNull
